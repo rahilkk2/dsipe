@@ -1,0 +1,1473 @@
+1.1.Implement a menu-driven program for array operations: creation, display, insertion at a given position, deletion from a given position, searching (linear and binary search). 
+
+ 
+
+#include <stdio.h> 
+
+ 
+
+int main() { 
+
+    int arr[100], n = 0; 
+
+    int choice, pos, value, key; 
+
+    int i, found, low, high, mid; 
+
+ 
+
+    while (1) { 
+
+        printf("\n----- ARRAY OPERATIONS MENU -----\n"); 
+
+        printf("1. Create Array\n"); 
+
+        printf("2. Display Array\n"); 
+
+        printf("3. Insert Element\n"); 
+
+        printf("4. Delete Element\n"); 
+
+        printf("5. Linear Search\n"); 
+
+        printf("6. Binary Search\n"); 
+
+        printf("7. Exit\n"); 
+
+ 
+
+        printf("Enter your choice: "); 
+
+        scanf("%d", &choice); 
+
+ 
+
+        switch (choice) { 
+
+ 
+
+        case 1: 
+
+            printf("Enter number of elements: "); 
+
+            scanf("%d", &n); 
+
+ 
+
+            printf("Enter %d elements:\n", n); 
+
+            for (i = 0; i < n; i++) { 
+
+                printf("Element %d: ", i + 1); 
+
+                scanf("%d", &arr[i]); 
+
+            } 
+
+            break; 
+
+ 
+
+        case 2: 
+
+            if (n == 0) { 
+
+                printf("Array is empty!\n"); 
+
+            } else { 
+
+             printf("Array elements are: "); 
+
+                for (i = 0; i < n; i++) { 
+
+                    printf("%d ", arr[i]); 
+
+                } 
+
+                printf("\n"); 
+
+            } 
+
+            break; 
+
+ 
+
+        case 3: 
+
+            if (n == 100) { 
+
+                printf("Array is full!\n"); 
+
+                break; 
+
+            } 
+
+ 
+
+            printf("Enter position (1 to %d): ", n + 1); 
+
+            scanf("%d", &pos); 
+
+ 
+
+            if (pos < 1 || pos > n + 1) { 
+
+                printf("Invalid position!\n"); 
+
+                break; 
+
+            } 
+
+ 
+
+            printf("Enter value: "); 
+
+            scanf("%d", &value); 
+
+ 
+
+            for (i = n; i >= pos; i--) { 
+
+                arr[i] = arr[i - 1]; 
+
+            } 
+
+ 
+
+            arr[pos - 1] = value; 
+
+            n++; 
+
+ 
+
+            printf("Element inserted successfully!\n"); 
+
+            break; 
+
+ 
+
+        case 4: 
+
+            if (n == 0) { 
+
+                printf("Array is empty!\n"); 
+
+                break; 
+
+            } 
+
+ 
+
+            printf("Enter position to delete (1 to %d): ", n); 
+
+            scanf("%d", &pos); 
+
+ 
+
+            if (pos < 1 || pos > n) { 
+
+                printf("Invalid position!\n"); 
+
+                break; 
+
+            } 
+
+ 
+
+            for (i = pos - 1; i < n - 1; i++) { 
+
+                arr[i] = arr[i + 1]; 
+
+            } 
+
+ 
+
+            n--; 
+
+            printf("Element deleted successfully!\n"); 
+
+            break; 
+
+ 
+
+        case 5: 
+
+            if (n == 0) { 
+
+                printf("Array is empty!\n"); 
+
+                break; 
+
+            } 
+
+ 
+
+            printf("Enter element to search: "); 
+
+            scanf("%d", &key); 
+
+ 
+
+            found = 0; 
+
+            for (i = 0; i < n; i++) { 
+
+                if (arr[i] == key) { 
+
+                    printf("Found at position %d\n", i + 1); 
+
+                    found = 1; 
+
+                    break; 
+
+                } 
+
+            } 
+
+ 
+
+            if (!found) 
+
+                printf("Not found\n"); 
+
+ 
+
+            break; 
+
+ 
+
+        case 6: 
+
+            if (n == 0) { 
+
+                printf("Array is empty!\n"); 
+
+                break; 
+
+            } 
+
+ 
+
+            printf("Enter element to search: "); 
+
+            scanf("%d", &key); 
+
+ 
+
+            low = 0; 
+
+            high = n - 1; 
+
+            found = 0; 
+
+ 
+
+            while (low <= high) { 
+
+                mid = (low + high) / 2; 
+
+ 
+
+                if (arr[mid] == key) { 
+
+                    printf("Found at position %d\n", mid + 1); 
+
+                    found = 1; 
+
+                    break; 
+
+                } 
+
+                else if (arr[mid] < key) { 
+
+                    low = mid + 1; 
+
+                } 
+
+                else { 
+
+                    high = mid - 1; 
+
+                } 
+
+            } 
+
+ 
+
+            if (!found) 
+
+                printf("Not found\n"); 
+
+ 
+
+            break; 
+
+ 
+
+        case 7: 
+
+            printf("Exiting...\n"); 
+
+            return 0; 
+
+ 
+
+        default: 
+
+            printf("Invalid choice!\n"); 
+
+        } 
+
+    } 
+
+ 
+
+    return 0; 
+
+} 
+
+ 
+
+ 
+
+1.2. Implement menu driven program for matrix operations: addition, multiplication, transpose 
+
+ 
+
+#include <stdio.h> 
+
+ 
+
+#define MAX 10 
+
+ 
+
+int main() { 
+
+    int a[MAX][MAX], b[MAX][MAX], result[MAX][MAX]; 
+
+    int r1, c1, r2, c2, i, j, k, choice; 
+
+ 
+
+    do { 
+
+        printf("\n----- MATRIX OPERATIONS MENU -----\n"); 
+
+        printf("1. Addition\n"); 
+
+        printf("2. Multiplication\n"); 
+
+        printf("3. Transpose\n"); 
+
+        printf("4. Exit\n"); 
+
+        printf("Enter your choice: "); 
+
+        scanf("%d", &choice); 
+
+ 
+
+        switch (choice) { 
+
+ 
+
+            // Matrix Addition 
+
+            case 1: 
+
+                printf("Enter rows and columns of Matrix A: "); 
+
+                scanf("%d%d", &r1, &c1); 
+
+ 
+
+                printf("Enter rows and columns of Matrix B: "); 
+
+                scanf("%d%d", &r2, &c2); 
+
+ 
+
+                if (r1 != r2 || c1 != c2) { 
+
+                    printf("Addition not possible!\n"); 
+
+                } else { 
+
+                    printf("Enter elements of Matrix A:\n"); 
+
+                    for (i = 0; i < r1; i++) 
+
+                        for (j = 0; j < c1; j++) 
+
+                            scanf("%d", &a[i][j]); 
+
+ 
+
+                    printf("Enter elements of Matrix B:\n"); 
+
+                    for (i = 0; i < r2; i++) 
+
+                        for (j = 0; j < c2; j++) 
+
+                            scanf("%d", &b[i][j]); 
+
+ 
+
+                    printf("Resultant Matrix:\n"); 
+
+                    for (i = 0; i < r1; i++) { 
+
+                        for (j = 0; j < c1; j++) { 
+
+                            result[i][j] = a[i][j] + b[i][j]; 
+
+                            printf("%d ", result[i][j]); 
+
+                        } 
+
+                        printf("\n"); 
+
+                    } 
+
+                } 
+
+                break; 
+
+ 
+
+            // Matrix Multiplication 
+
+            case 2: 
+
+                printf("Enter rows and columns of Matrix A: "); 
+
+                scanf("%d%d", &r1, &c1); 
+
+ 
+
+                printf("Enter rows and columns of Matrix B: "); 
+
+                scanf("%d%d", &r2, &c2); 
+
+ 
+
+                if (c1 != r2) { 
+
+                    printf("Multiplication not possible!\n"); 
+
+                } else { 
+
+                    printf("Enter elements of Matrix A:\n"); 
+
+                    for (i = 0; i < r1; i++) 
+
+                        for (j = 0; j < c1; j++) 
+
+                            scanf("%d", &a[i][j]); 
+
+ 
+
+                    printf("Enter elements of Matrix B:\n"); 
+
+                    for (i = 0; i < r2; i++) 
+
+                        for (j = 0; j < c2; j++) 
+
+                            scanf("%d", &b[i][j]); 
+
+ 
+
+                    // Initialize result matrix 
+
+                    for (i = 0; i < r1; i++) 
+
+                        for (j = 0; j < c2; j++) 
+
+                            result[i][j] = 0; 
+
+ 
+
+                    // Multiplication logic 
+
+                    for (i = 0; i < r1; i++) { 
+
+                        for (j = 0; j < c2; j++) { 
+
+                            for (k = 0; k < c1; k++) { 
+
+                                result[i][j] += a[i][k] * b[k][j]; 
+
+                            } 
+
+                        } 
+
+                    } 
+
+ 
+
+                    printf("Resultant Matrix:\n"); 
+
+                    for (i = 0; i < r1; i++) { 
+
+                        for (j = 0; j < c2; j++) 
+
+                            printf("%d ", result[i][j]); 
+
+                        printf("\n"); 
+
+                    } 
+
+                } 
+
+                break; 
+
+ 
+
+            // Matrix Transpose 
+
+            case 3: 
+
+                printf("Enter rows and columns of Matrix: "); 
+
+                scanf("%d%d", &r1, &c1); 
+
+ 
+
+                printf("Enter elements of Matrix:\n"); 
+
+                for (i = 0; i < r1; i++) 
+
+                    for (j = 0; j < c1; j++) 
+
+                        scanf("%d", &a[i][j]); 
+
+ 
+
+                printf("Transpose of Matrix:\n"); 
+
+                for (i = 0; i < c1; i++) { 
+
+                    for (j = 0; j < r1; j++) { 
+
+                        printf("%d ", a[j][i]); 
+
+                    } 
+
+                    printf("\n"); 
+
+                } 
+
+                break; 
+
+ 
+
+            case 4: 
+
+                printf("Exiting program...\n"); 
+
+                break; 
+
+ 
+
+            default: 
+
+                printf("Invalid choice! Try again.\n"); 
+
+        } 
+
+ 
+
+    } while (choice != 4); 
+
+ 
+
+    return 0; 
+
+} 
+
+ 
+
+ 
+
+2. 1. Implement a Stack using arrays 
+
+ 
+
+#include <stdio.h> 
+
+ 
+
+#define MAX 100 
+
+ 
+
+int stack[MAX]; 
+
+int top = -1; 
+
+ 
+
+// Push operation 
+
+void push(int value) 
+
+{ 
+
+    if (top == MAX - 1) 
+
+    { 
+
+        printf("Stack Overflow\n"); 
+
+    } 
+
+    else 
+
+    { 
+
+        stack[++top] = value; 
+
+        printf("%d pushed into the stack.\n", value); 
+
+    } 
+
+} 
+
+ 
+
+// Pop operation 
+
+void pop() 
+
+{ 
+
+    if (top == -1) 
+
+    { 
+
+        printf("Stack Underflow\n"); 
+
+    } 
+
+    else 
+
+    { 
+
+        printf("%d popped from the stack.\n", stack[top]); 
+
+        top--; 
+
+    } 
+
+} 
+
+ 
+
+// Display operation 
+
+void display() 
+
+{ 
+
+    int i; 
+
+ 
+
+    if (top == -1) 
+
+    { 
+
+        printf("Stack is empty.\n"); 
+
+    } 
+
+    else 
+
+    { 
+
+        printf("Stack elements are:\n"); 
+
+        for (i = top; i >= 0; i--) 
+
+        { 
+
+            printf("%d\n", stack[i]); 
+
+        } 
+
+    } 
+
+} 
+
+ 
+
+int main() 
+
+{ 
+
+    int choice, value; 
+
+ 
+
+    do 
+
+    { 
+
+        printf("\n===== STACK MENU =====\n"); 
+
+        printf("1. Push\n"); 
+
+        printf("2. Pop\n"); 
+
+        printf("3. Display\n"); 
+
+        printf("4. Exit\n"); 
+
+        printf("Enter your choice: "); 
+
+        scanf("%d", &choice); 
+
+ 
+
+        switch (choice) 
+
+        { 
+
+            case 1: 
+
+                printf("Enter the value: "); 
+
+                scanf("%d", &value); 
+
+                push(value); 
+
+                break; 
+
+ 
+
+            case 2: 
+
+                pop(); 
+
+                break; 
+
+ 
+
+            case 3: 
+
+                display(); 
+
+                break; 
+
+ 
+
+            case 4: 
+
+                printf("Program terminated.\n"); 
+
+                break; 
+
+ 
+
+            default: 
+
+                printf("Invalid choice!\n"); 
+
+        } 
+
+ 
+
+    } while (choice != 4); 
+
+ 
+
+    return 0; 
+
+} 
+
+ 
+
+2.2. Implement Infix to Postfix conversion 
+
+ 
+
+#include <stdio.h> 
+
+#include <ctype.h> 
+
+ 
+
+#define MAX 100 
+
+ 
+
+char stack[MAX]; 
+
+int top = -1; 
+
+ 
+
+// Push operation 
+
+void push(char ch) 
+
+{ 
+
+    stack[++top] = ch; 
+
+} 
+
+ 
+
+// Pop operation 
+
+char pop() 
+
+{ 
+
+    return stack[top--]; 
+
+} 
+
+ 
+
+// Function to check operator precedence 
+
+int precedence(char ch) 
+
+{ 
+
+    switch(ch) 
+
+    { 
+
+        case '^': 
+
+            return 3; 
+
+ 
+
+        case '*': 
+
+        case '/': 
+
+        case '%': 
+
+            return 2; 
+
+ 
+
+        case '+': 
+
+        case '-': 
+
+            return 1; 
+
+ 
+
+        default: 
+
+            return 0; 
+
+    } 
+
+} 
+
+ 
+
+int main() 
+
+{ 
+
+    char infix[MAX], postfix[MAX]; 
+
+    int i = 0, j = 0; 
+
+    char ch; 
+
+ 
+
+    printf("Enter Infix Expression: "); 
+
+    scanf("%s", infix); 
+
+ 
+
+    while(infix[i] != '\0') 
+
+    { 
+
+        ch = infix[i]; 
+
+ 
+
+        // If operand, add directly to postfix 
+
+        if(isalnum(ch)) 
+
+        { 
+
+            postfix[j++] = ch; 
+
+        } 
+
+ 
+
+        // If opening bracket, push into stack 
+
+        else if(ch == '(' || ch == '{' || ch == '[') 
+
+        { 
+
+            push(ch); 
+
+        } 
+
+ 
+
+        // If closing bracket 
+
+        else if(ch == ')' || ch == '}' || ch == ']') 
+
+        { 
+
+            while(top != -1 && 
+
+                 stack[top] != '(' && 
+
+                 stack[top] != '{' && 
+
+                 stack[top] != '[') 
+
+            { 
+
+                postfix[j++] = pop(); 
+
+            } 
+
+ 
+
+            // Remove opening bracket 
+
+            pop(); 
+
+        } 
+
+ 
+
+        // If operator 
+
+        else 
+
+        { 
+
+            while(top != -1 && 
+
+                  precedence(stack[top]) >= precedence(ch)) 
+
+            { 
+
+                postfix[j++] = pop(); 
+
+            } 
+
+ 
+
+            push(ch); 
+
+        } 
+
+ 
+
+        i++; 
+
+    } 
+
+ 
+
+    // Pop remaining operators 
+
+    while(top != -1) 
+
+    { 
+
+        postfix[j++] = pop(); 
+
+    } 
+
+ 
+
+    postfix[j] = '\0'; 
+
+ 
+
+    printf("\nPostfix Expression = %s", postfix); 
+
+ 
+
+    return 0; 
+
+} 
+
+ 
+
+ 
+
+ 
+
+3.1. Implement a Queue using arrays. 
+
+ 
+
+#include <stdio.h> 
+
+ 
+
+#define MAX 5 
+
+ 
+
+int queue[MAX]; 
+
+int front = -1; 
+
+int rear = -1; 
+
+ 
+
+// Enqueue operation 
+
+void enqueue(int value) 
+
+{ 
+
+    if (rear == MAX - 1) 
+
+    { 
+
+        printf("Queue Overflow\n"); 
+
+    } 
+
+    else 
+
+    { 
+
+        if (front == -1) 
+
+        { 
+
+            front = 0; 
+
+        } 
+
+ 
+
+        rear++; 
+
+        queue[rear] = value; 
+
+ 
+
+        printf("%d inserted into the queue.\n", value); 
+
+    } 
+
+} 
+
+ 
+
+// Dequeue operation 
+
+void dequeue() 
+
+{ 
+
+    if (front == -1 || front > rear) 
+
+    { 
+
+        printf("Queue Underflow\n"); 
+
+    } 
+
+    else 
+
+    { 
+
+        printf("%d deleted from the queue.\n", queue[front]); 
+
+        front++; 
+
+ 
+
+        if (front > rear) 
+
+        { 
+
+            front = rear = -1; 
+
+        } 
+
+    } 
+
+} 
+
+ 
+
+// Display operation 
+
+void display() 
+
+{ 
+
+    int i; 
+
+ 
+
+    if (front == -1) 
+
+    { 
+
+        printf("Queue is empty.\n"); 
+
+    } 
+
+    else 
+
+    { 
+
+        printf("Queue elements are:\n"); 
+
+ 
+
+        for (i = front; i <= rear; i++) 
+
+        { 
+
+            printf("%d\n", queue[i]); 
+
+        } 
+
+    } 
+
+} 
+
+ 
+
+int main() 
+
+{ 
+
+    int choice, value; 
+
+ 
+
+    do 
+
+    { 
+
+        printf("\n===== QUEUE MENU =====\n"); 
+
+        printf("1. Enqueue\n"); 
+
+        printf("2. Dequeue\n"); 
+
+        printf("3. Display\n"); 
+
+        printf("4. Exit\n"); 
+
+        printf("Enter your choice: "); 
+
+        scanf("%d", &choice); 
+
+ 
+
+        switch (choice) 
+
+        { 
+
+            case 1: 
+
+                printf("Enter the value: "); 
+
+                scanf("%d", &value); 
+
+                enqueue(value); 
+
+                break; 
+
+ 
+
+            case 2: 
+
+                dequeue(); 
+
+                break; 
+
+ 
+
+            case 3: 
+
+                display(); 
+
+                break; 
+
+ 
+
+            case 4: 
+
+                printf("Program terminated.\n"); 
+
+                break; 
+
+ 
+
+            default: 
+
+                printf("Invalid choice!\n"); 
+
+        } 
+
+ 
+
+    } while (choice != 4); 
+
+ 
+
+    return 0; 
+
+} 
+
+ 
+
+ 
+
+3.2 Implement a Circular Queue using arrays 
+
+ 
+
+#include <stdio.h> 
+
+#include <ctype.h> 
+
+ 
+
+#define MAX 100 
+
+ 
+
+char stack[MAX]; 
+
+int top = -1; 
+
+ 
+
+// Push operation 
+
+void push(char ch) 
+
+{ 
+
+    stack[++top] = ch; 
+
+} 
+
+ 
+
+// Pop operation 
+
+char pop() 
+
+{ 
+
+    return stack[top--]; 
+
+} 
+
+ 
+
+// Function to check operator precedence 
+
+int precedence(char ch) 
+
+{ 
+
+    switch(ch) 
+
+    { 
+
+        case '^': 
+
+            return 3; 
+
+ 
+
+        case '*': 
+
+        case '/': 
+
+        case '%': 
+
+            return 2; 
+
+ 
+
+        case '+': 
+
+        case '-': 
+
+            return 1; 
+
+ 
+
+        default: 
+
+            return 0; 
+
+    } 
+
+} 
+
+ 
+
+int main() 
+
+{ 
+
+    char infix[MAX], postfix[MAX]; 
+
+    int i = 0, j = 0; 
+
+    char ch; 
+
+ 
+
+    printf("Enter Infix Expression: "); 
+
+    scanf("%s", infix); 
+
+ 
+
+    while(infix[i] != '\0') 
+
+    { 
+
+        ch = infix[i]; 
+
+ 
+
+        // If operand, add directly to postfix 
+
+        if(isalnum(ch)) 
+
+        { 
+
+            postfix[j++] = ch; 
+
+        } 
+
+ 
+
+        // If opening bracket, push into stack 
+
+        else if(ch == '(' || ch == '{' || ch == '[') 
+
+        { 
+
+            push(ch); 
+
+        } 
+
+ 
+
+        // If closing bracket 
+
+        else if(ch == ')' || ch == '}' || ch == ']') 
+
+        { 
+
+            while(top != -1 && 
+
+                 stack[top] != '(' && 
+
+                 stack[top] != '{' && 
+
+                 stack[top] != '[') 
+
+            { 
+
+                postfix[j++] = pop(); 
+
+            } 
+
+ 
+
+            // Remove opening bracket 
+
+            pop(); 
+
+        } 
+
+ 
+
+        // If operator 
+
+        else 
+
+        { 
+
+            while(top != -1 && 
+
+                  precedence(stack[top]) >= precedence(ch)) 
+
+            { 
+
+                postfix[j++] = pop(); 
+
+            } 
+
+ 
+
+            push(ch); 
+
+        } 
+
+ 
+
+        i++; 
+
+    } 
+
+ 
+
+    // Pop remaining operators 
+
+    while(top != -1) 
+
+    { 
+
+        postfix[j++] = pop(); 
+
+    } 
+
+ 
+
+    postfix[j] = '\0'; 
+
+ 
+
+    printf("\nPostfix Expression = %s", postfix); 
+
+ 
+
+    return 0; 
+
+} 
+
+ 
+
+ 
+
+ 
